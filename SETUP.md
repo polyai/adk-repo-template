@@ -27,11 +27,14 @@ Sync Projects pushes to `main` with a GitHub App token, so its commits can bypas
    - **Where can this GitHub App be installed?:** Only on this account.
 2. **Install App**, and choose only this repo.
 3. Under **Private keys**, click **Generate a private key**. GitHub downloads a `.pem` file.
-4. Add the App's credentials as repo secrets. Set the key from the file, so its line breaks survive:
+4. Create an environment for the App's credentials, so only workflows running from `main` can read them. A workflow on any branch can read repo secrets, and this App can push past the branch rules.
+   1. In **Settings > Environments**, click **New environment** and name it `sync-app`.
+   2. Under **Deployment branches and tags**, choose **Selected branches and tags** and add the branch `main`.
+5. Add the App's credentials to the `sync-app` environment. Set the key from the file, so its line breaks survive:
 
    ```bash
-   gh secret set GH_APP_ID --body <app-id>
-   gh secret set GH_APP_PRIVATE_KEY < path/to/app.private-key.pem
+   gh secret set GH_APP_ID --env sync-app --body <app-id>
+   gh secret set GH_APP_PRIVATE_KEY --env sync-app < path/to/app.private-key.pem
    ```
 
    `GH_APP_ID` is the numeric **App ID** at the top of the App's settings page, not the Client ID. Delete the `.pem` once the secret is set.
