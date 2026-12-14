@@ -18,6 +18,15 @@ jobs:
       projects: ${{ steps.detect.outputs.projects }}
       has_projects: ${{ steps.detect.outputs.has_projects }}
     steps:
+      # This job uses no environment, so it only sees repo and organisation secrets.
+      - name: Check the GitHub App key is not readable from any branch
+        env:
+          APP_KEY_OUTSIDE_ENVIRONMENT: ${{ secrets.GH_APP_PRIVATE_KEY != '' }}
+        run: |
+          if [ "$APP_KEY_OUTSIDE_ENVIRONMENT" = true ]; then
+            echo "::warning title=GitHub App key readable from any branch::GH_APP_PRIVATE_KEY is a repo or organisation secret, so a workflow on any branch can read it. Move it to the sync-app environment, limited to main: see SETUP.md, GitHub App."
+          fi
+
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0

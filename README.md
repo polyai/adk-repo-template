@@ -202,6 +202,7 @@ This syncs `.github/workflows/`, `.github/scripts/`, `.github/assets/` and `.pre
 | A PR waits for `poly/deploy` | It changes a project: comment `/poly-merge`. If the check is missing, the PR was last pushed before `/poly-merge` was set up: push a commit. |
 | Publishing starts no run | GitHub rejected the dispatch, usually because the token can't see the repo (its resource owner isn't the organisation, or the repo isn't selected) or the secret is missing, misnamed, or lacks the `Bearer ` prefix or project access. See [Dialog Studio webhooks](SETUP.md#5-dialog-studio-webhooks). |
 | Sync Projects fails at the GitHub App token step with `Invalid keyData` | `GH_APP_PRIVATE_KEY` isn't a valid key. Set it from the `.pem` file (see [GitHub App](SETUP.md#2-github-app)). |
+| A run fails with `Branch "<name>" is not allowed to deploy to sync-app due to environment protection rules` | Jobs that use the GitHub App only run from `main`. Run Sync Projects manually from `main`, and check the `sync-app` environment allows `main` (see [GitHub App](SETUP.md#2-github-app)). |
 | Sync Projects fails at find-projects with `No projects found matching filters` | No project on `main` has the account or project ID it was given. The project isn't on `main` yet, or the ID from the dispatch or the manual run doesn't match its `project.yaml`. The log prints the IDs it looked for. |
 
 ## License
