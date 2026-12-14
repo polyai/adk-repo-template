@@ -285,7 +285,9 @@ jobs:
   sync-projects:
     name: Sync ${{ matrix.project }}
     runs-on: ubuntu-latest
-    environment: sync-app
+    environment:
+      name: sync-app
+      deployment: false
     needs: [resolve, find-projects]
     if: |
       !cancelled() && needs.find-projects.result == 'success' &&
