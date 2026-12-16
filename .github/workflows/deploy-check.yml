@@ -22,6 +22,9 @@ jobs:
     name: Set the poly/deploy check
     if: vars.DEPLOY_MODE == 'command'
     runs-on: ubuntu-latest
+    environment:
+      name: sync-app
+      deployment: false
     steps:
       - name: Generate App token
         id: app-token

@@ -9,7 +9,7 @@ description = "ADK-managed agent projects"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
-  "polyai-adk>=0.73,<0.74",
+  "polyai-adk>=0.103,<0.104",
   "pyyaml>=6.0",
   "ruff==0.17.1",
 ]
@@ -31,7 +31,7 @@ dev = [
   "adk-repo-template[ci]",
   "polyai-adk[call]",
   "pre-commit>=3.0.0",
-  "ty>=0.0.2",
+  "ty==1.4.0",
 ]
 
 [tool.coverage.run]
@@ -97,15 +97,15 @@ line-ending = "auto"
 [tool.ty.rules]
 possibly-missing-attribute = "ignore"
 unsupported-operator = "ignore"
-unresolved-import = "ignore"
+import-not-found = "ignore"
 invalid-argument-type = "ignore"
 invalid-assignment = "ignore"
 unresolved-reference = "ignore"
-invalid-method-override = "ignore"
-invalid-return-type = "ignore"
+incompatible-method-override = "ignore"
+invalid-explicit-return = "ignore"
 deprecated = "ignore"
 unused-ignore-comment = "ignore"
-unresolved-attribute = "ignore"
+missing-attribute = "ignore"
 not-iterable = "ignore"
 too-many-positional-arguments = "ignore"
 
